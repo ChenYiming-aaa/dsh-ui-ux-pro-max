@@ -80,8 +80,8 @@
 ### 从插件市场 / npm
 
 ```powershell
-dsh plugin --profile desktop add --save-exact dsh-ui-ux-pro-max@1.5.0
-dsh plugin --profile web     add --save-exact dsh-ui-ux-pro-max@1.5.0
+dsh plugin --profile desktop add --save-exact dsh-ui-ux-pro-max@1.5.1
+dsh plugin --profile web     add --save-exact dsh-ui-ux-pro-max@1.5.1
 ```
 
 > DSH Desktop 不把 `dsh` 加入 PATH，安装后请新开一个终端；若仍提示找不到命令，先执行 `npm install -g @deepseek-ai/dsh`。
@@ -212,7 +212,7 @@ npm run serve:gallery     # 只跑图鉴，挂在根路径
 直接指定已发布版本安装，或改用源码安装：
 
 ```powershell
-dsh plugin --profile desktop add dsh-ui-ux-pro-max@1.5.0
+dsh plugin --profile desktop add dsh-ui-ux-pro-max@1.5.1
 ```
 
 **需要联网吗？**
@@ -225,7 +225,7 @@ dsh plugin --profile desktop add dsh-ui-ux-pro-max@1.5.0
 单字信息量不足，插件会先把已登记的单字映射到对应领域；若扩展后仍无命中，则返回该领域的默认条目并标记 `fallback`。换成具体词组效果更好，例如「金融 配色」「图表 对比」。
 
 **支持哪些 DSH 版本？**
-覆盖 0.1.0 / 0.1.1 / 0.2.0 / 0.2.1 四条预发布线及其正式版（上界 `<0.3.0-0`）。已在 0.1.1-rc.1、0.2.0-rc.2、0.2.1-rc.2 验证工具定义、执行、输出 schema、渲染与技能注册。详见 [DSH-COMPAT.md](https://github.com/ChenYiming-aaa/dsh-ui-ux-pro-max/blob/main/docs/DSH-COMPAT.md)。
+覆盖 0.1.0 / 0.1.1 / 0.2.0 / 0.2.1 / 0.3.0 五条预发布线及其正式版（上界 `<0.4.0-0`）。已在 0.1.1-rc.1、0.2.0-rc.2、0.2.1-rc.2、0.3.0-rc.1 验证工具定义、执行、输出 schema、渲染与技能注册（0.3.0-rc.1 在 DSH Desktop 运行时实跑，44 条断言全过）。详见 [DSH-COMPAT.md](https://github.com/ChenYiming-aaa/dsh-ui-ux-pro-max/blob/main/docs/DSH-COMPAT.md)。
 
 **可以替换或扩充数据吗？**
 数据在 `data/index.json` 与 `data/fonts.json`，随包发布；目前不支持运行时加载外部数据文件，需要修改后重新打包。

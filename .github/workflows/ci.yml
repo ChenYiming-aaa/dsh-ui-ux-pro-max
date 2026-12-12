@@ -44,13 +44,13 @@ jobs:
   # 真实宿主兼容矩阵：把宿主包（dsh-tools / dsh-skill）装进隔离目录，
   # 通过 DSH_MODULE_ROOT 让插件的 `import @deepseek-ai/*` 改道到该版本，
   # 逐项验证 SchemaSpec 编译、execute、render、apply 注册。
-  # 这三条线对应 package.json peerDependencies 的三段区间。
+  # 这四条线对应 package.json peerDependencies 的四段区间。
   host-compat:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        host: ['0.1.1-rc.1', '0.2.0-rc.2', '0.2.1-rc.2']
+        host: ['0.1.1-rc.1', '0.2.0-rc.2', '0.2.1-rc.2', '0.3.0-rc.1']
     steps:
       - uses: actions/checkout@v4
 

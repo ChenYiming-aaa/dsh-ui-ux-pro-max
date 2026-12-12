@@ -6,6 +6,24 @@
 > 说明：本文件自 1.0.4 起建立。1.0.0–1.0.3 的历史条目未随浅克隆保留，
 > 如需完整历史请从仓库全量 clone 回填。
 
+## [1.5.1] - 2026-12-12
+
+### 兼容 DSH 0.3.0
+
+- **修复「升级 DSH 后插件整体不加载」**：`peerDependencies` 的上界停在 `<0.3.0-0`，
+  DSH 0.3.0-rc.1 的 boot gate 因此整体跳过本 bundle（报 `incompatible-version`，
+  用户侧表现为三个工具与内置 `ui-ux-pro-max` 技能全部消失）。两条宿主 peer 各追加
+  `|| >=0.3.0-rc.1 <0.4.0-0`。
+- **实证兼容**：在 DSH 0.3.0-rc.1（Desktop 运行时，`@deepseek-ai/dsh-tools` /
+  `dsh-skill` 均为 0.3.0-rc.1）把 `DSH_MODULE_ROOT` 指向该安装的 `node_modules`
+  跑 `npm run verify:host`，7 项 / 44 条断言全过；另核对 `defineTool`、
+  `assertSupportedJsonSchema`、`validateJsonSchemaValue`、`renderSkillContent`、
+  `SkillRegistry.registerProvider`、`ToolsService.register` 均仍在。0.3 升级指南里
+  唯一高于 0.2.x 的条目是移除实验性 rewind bundle，与本插件无关。
+- `lib/config.js` 的 `VERIFIED_HOST` 抬到 `0.3.0-rc.1`（与 peer 区间同源，由
+  `tests/check-package.mjs` 守卫）；`docs/DSH-COMPAT.md` 与中英 README 的兼容矩阵
+  同步，CI 的 `host-compat` 矩阵加入 `0.3.0-rc.1`。
+
 ## [1.5.0] - 2026-11-22
 
 ### 曲率连续圆角（iOS 式 G2 squircle）
