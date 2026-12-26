@@ -15,15 +15,17 @@
 | `0.0.1-rc.1`（本机 `node_modules` 测试运行时） | 2026-10-18 | ⚠️ 非支持线 | `npm run verify:host` 7 项**全过**，但版本低于 peer 下限，不在支持区间内，仅作开发环境参考 |
 | `0.1.1-rc.1` | 2026-10-18 | ✅ CI 自动验证 | `npm run verify:host`，7 项全过 |
 | `0.2.0-rc.2` | 2026-10-18 | ✅ CI 自动验证 | 同上（基线已抬到 0.2.1-rc.2） |
-| `0.2.1-rc.2` | 2026-10-18 | ✅ CI 自动验证 | 同上（当前 `VERIFIED_HOST` 基线） |
-| `0.3.0-rc.1` | 2026-12-12 | ✅ 人工验证（已入 CI 矩阵） | DSH Desktop 运行时（`@deepseek-ai/dsh-tools` / `dsh-skill` 均为 0.3.0-rc.1）：`DSH_MODULE_ROOT` 指向该安装的 `node_modules` 跑 `npm run verify:host`，7 项 / 44 条断言全过；另核对 `defineTool`、`assertSupportedJsonSchema`、`validateJsonSchemaValue`、`renderSkillContent`、`SkillRegistry.registerProvider`、`ToolsService.register` 均在。当前 `VERIFIED_HOST` 基线 |
-| `0.4.0+` | — | ❌ 未声明 | 上界为 `<0.4.0-0`；升级前需先验证再改区间 |
+| `0.2.1-rc.2` | 2026-10-18 | ✅ CI 自动验证 | 同上 |
+| `0.3.0-rc.1` | 2026-12-12 | ✅ 人工验证（已入 CI 矩阵） | DSH Desktop 运行时（`@deepseek-ai/dsh-tools` / `dsh-skill` 均为 0.3.0-rc.1）：`DSH_MODULE_ROOT` 指向该安装的 `node_modules` 跑 `npm run verify:host`，7 项 / 44 条断言全过；另核对 `defineTool`、`assertSupportedJsonSchema`、`validateJsonSchemaValue`、`renderSkillContent`、`SkillRegistry.registerProvider`、`ToolsService.register` 均在。 |
+| `0.4.0-alpha.1` | 2026-12-26 | ✅ 人工验证（已入 CI 矩阵） | 当前 `VERIFIED_HOST` 基线。DSH Desktop 与隔离安装的同版 `dsh-tools` / `dsh-skill` 均通过 `npm run verify:host`（54 条断言）；另用宿主 `evaluatePluginCompatibility` 确认新版清单无需豁免即可加载。 |
+| 其余 `0.4.x`（高于 `0.4.0-alpha.1`） | — | ⚠️ 仅声明覆盖 | 未逐版实测 |
+| `0.5.0-0` 及以上 | — | ❌ 未声明 | 上界为 `<0.5.0-0`；升级前需先验证再改区间 |
 
 > 验证宿主以**实际加载插件的那份 `@deepseek-ai/*`** 为准。本机可能同时存在
 > 全局 dsh、DSH Desktop 与 profile `node_modules` 多份运行时，不要混用。
 >
-> `@deepseek-ai/cordis` 是**独立发版**的 DI 框架（实测 4.0.4），版本号与 DSH 的
-> 0.1.x / 0.2.x / 0.3.x 线无关，因此 peer 声明保持 `*`；`lib/config.js` 的
+> `@deepseek-ai/cordis` 是**独立发版**的 DI 框架（实测 4.0.4、4.2.2-alpha.3），
+> 版本号与 DSH 的发布线无关，因此 peer 声明保持 `*`；`lib/config.js` 的
 > `VERIFIED_CORDIS_MAJOR` 只用于守卫「若把它写成区间，必须覆盖 4.x」。
 
 ## 2. 验证项（每条宿主线都应过）
