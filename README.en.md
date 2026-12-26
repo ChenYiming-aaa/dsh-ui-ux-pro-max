@@ -267,10 +267,10 @@ if the expansion still matches nothing, the plugin returns that domain's default
 them with `fallback`. A concrete phrase works better, e.g. "金融 配色" or "图表 对比".
 
 **Which DSH versions are supported?**
-The 0.1.0 / 0.1.1 / 0.2.0 / 0.2.1 / 0.3.0 pre-release lines and their stable releases (upper
-bound `<0.4.0-0`). Verified on 0.1.1-rc.1, 0.2.0-rc.2, 0.2.1-rc.2 and 0.3.0-rc.1 for tool
-definitions, execution, output schema, rendering and skill registration (0.3.0-rc.1 run on the
-DSH Desktop runtime: all 44 assertions pass). See
+The current source retains the 0.1.0 / 0.1.1 / 0.2.0 / 0.2.1 / 0.3.0 ranges and adds
+`>=0.4.0-alpha.1 <0.5.0-0` (not included in the published 1.5.1 package). Tool definitions,
+execution, output schemas, rendering and skill registration have been verified on 0.1.1-rc.1,
+0.2.0-rc.2, 0.2.1-rc.2, 0.3.0-rc.1 and 0.4.0-alpha.1. See
 [DSH-COMPAT.md](https://github.com/ChenYiming-aaa/dsh-ui-ux-pro-max/blob/main/docs/DSH-COMPAT.md).
 
 **Can I replace or extend the data?**
